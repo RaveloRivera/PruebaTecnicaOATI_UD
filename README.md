@@ -65,14 +65,40 @@ CuadrangularAPI/
 
 ## Modelo de datos
 
-### Team
+La base de datos es **SQLite** gestionada mediante **Entity Framework Core** con migraciones code-first.
+
+### Diagrama ERD
+
+```mermaid
+erDiagram
+    Teams {
+        int Id PK
+        string Nombre "NOT NULL, UNIQUE"
+    }
+
+    Matches {
+        int Id PK
+        int LocalId FK
+        int VisitanteId FK
+        int GolesLocal "default 0"
+        int GolesVisitante "default 0"
+        datetime Fecha "NOT NULL"
+    }
+
+    Teams ||--o{ Matches : "juega como local (LocalId)"
+    Teams ||--o{ Matches : "juega como visitante (VisitanteId)"
+```
+
+### Descripción de entidades
+
+**Teams**
 
 | Campo  | Tipo   | Restricciones                    |
 |--------|--------|----------------------------------|
 | Id     | int    | PK, auto-increment               |
 | Nombre | string | NOT NULL, UNIQUE (índice en DB)  |
 
-### Match
+**Matches**
 
 | Campo          | Tipo     | Restricciones                      |
 |----------------|----------|------------------------------------|
@@ -82,11 +108,6 @@ CuadrangularAPI/
 | GolesLocal     | int      | >= 0                               |
 | GolesVisitante | int      | >= 0                               |
 | Fecha          | DateTime | Requerida, no puede ser futura     |
-
-```
-Teams 1 ──< Matches (LocalId)
-Teams 1 ──< Matches (VisitanteId)
-```
 
 ## Autenticación
 
@@ -275,6 +296,38 @@ Authorization: Bearer {token}
   }
 ]
 ```
+
+## Evidencia de funcionamiento
+
+> Las capturas muestran el flujo completo usando Swagger UI (`http://localhost:8080/swagger`).
+
+### Swagger UI — vista general de endpoints
+
+![Swagger UI](docs/screenshots/swagger-overview.png)
+
+### Login y obtención del token JWT
+
+![Login JWT](docs/screenshots/login-jwt.png)
+
+### Crear equipo (POST /api/Teams)
+
+![Crear equipo](docs/screenshots/create-team.png)
+
+### Registrar partido (POST /api/Matches)
+
+![Registrar partido](docs/screenshots/create-match.png)
+
+### Tabla de posiciones (GET /api/Standings)
+
+![Tabla de posiciones](docs/screenshots/standings.png)
+
+### Flujo completo — GIF demostrativo
+
+![Demo flujo completo](docs/screenshots/demo.gif)
+
+---
+
+> **Nota:** las imágenes se encuentran en [docs/screenshots/](docs/screenshots/). Para regenerarlas, ejecutar la API localmente (`dotnet run` o `docker compose up`) y usar Swagger UI o un cliente REST como Postman/Thunder Client.
 
 ## Buenas prácticas aplicadas
 
