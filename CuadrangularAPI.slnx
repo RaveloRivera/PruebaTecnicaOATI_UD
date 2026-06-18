@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="CuadrangularAPI.csproj" />
+  <Project Path="CuadrangularAPI.Tests/CuadrangularAPI.Tests.csproj" />
+</Solution>

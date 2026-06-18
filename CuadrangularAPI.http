@@ -1,0 +1,95 @@
+@CuadrangularAPI_HostAddress = http://localhost:5132
+
+### ── EQUIPOS ──────────────────────────────────────────
+
+### Listar todos los equipos
+GET {{CuadrangularAPI_HostAddress}}/api/Teams
+Accept: application/json
+
+###
+
+### Obtener equipo por ID
+GET {{CuadrangularAPI_HostAddress}}/api/Teams/1
+Accept: application/json
+
+###
+
+### Crear equipo
+POST {{CuadrangularAPI_HostAddress}}/api/Teams
+Content-Type: application/json
+
+{
+  "nombre": "Santa Fe"
+}
+
+###
+
+### Actualizar equipo
+PUT {{CuadrangularAPI_HostAddress}}/api/Teams/1
+Content-Type: application/json
+
+{
+  "nombre": "Independiente Santa Fe"
+}
+
+###
+
+### Eliminar equipo
+DELETE {{CuadrangularAPI_HostAddress}}/api/Teams/1
+
+###
+
+### ── PARTIDOS ─────────────────────────────────────────
+
+### Listar todos los partidos
+GET {{CuadrangularAPI_HostAddress}}/api/Matches
+Accept: application/json
+
+###
+
+### Obtener partido por ID
+GET {{CuadrangularAPI_HostAddress}}/api/Matches/1
+Accept: application/json
+
+###
+
+### Registrar partido
+POST {{CuadrangularAPI_HostAddress}}/api/Matches
+Content-Type: application/json
+
+{
+  "localId": 1,
+  "visitanteId": 2,
+  "golesLocal": 2,
+  "golesVisitante": 1,
+  "fecha": "2026-06-18T15:00:00"
+}
+
+###
+
+### Actualizar marcador de partido
+PUT {{CuadrangularAPI_HostAddress}}/api/Matches/1
+Content-Type: application/json
+
+{
+  "localId": 1,
+  "visitanteId": 2,
+  "golesLocal": 3,
+  "golesVisitante": 1,
+  "fecha": "2026-06-18T15:00:00"
+}
+
+###
+
+### Eliminar partido
+DELETE {{CuadrangularAPI_HostAddress}}/api/Matches/1
+
+###
+
+### ── TABLA DE POSICIONES ──────────────────────────────
+
+### Obtener tabla de posiciones
+GET {{CuadrangularAPI_HostAddress}}/api/Standings
+Accept: application/json
+
+###

@@ -1,0 +1,141 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap");
+
+@theme {
+  --font-sans: "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Rajdhani", "Inter", sans-serif;
+
+  /* Identidad visual: cancha (esmeralda) + trofeo (dorado). Valores por defecto = tema oscuro (Stadium Night). */
+  --color-brand-50: #ecfdf5;
+  --color-brand-100: #d1fae5;
+  --color-brand-300: #6ee7b7;
+  --color-brand-400: #34d399;
+  --color-brand-500: #10b981;
+  --color-brand-600: #059669;
+  --color-brand-700: #047857;
+
+  --color-gold-300: #fcd34d;
+  --color-gold-400: #fbbf24;
+  --color-gold-500: #f59e0b;
+
+  --color-surface-950: #060a12;
+  --color-surface-900: #0f172a;
+  --color-surface-800: #1a2436;
+  --color-surface-700: #334155;
+  --color-surface-600: #475569;
+  --color-surface-500: #64748b;
+  --color-surface-400: #94a3b8;
+  --color-surface-300: #cbd5e1;
+  --color-surface-200: #e2e8f0;
+  --color-surface-100: #f1f5f9;
+  --color-surface-50: #f8fafc;
+}
+
+/* Tema claro: se activa agregando la clase "light" al <html> (ver ThemeProvider).
+   Los mismos tokens se reasignan a valores claros — ningún componente necesita
+   condicionales "dark:"/"light:", porque siempre usan surface-N por rol (fondo,
+   borde, texto), no por color literal. */
+.light {
+  --color-brand-400: #059669;
+  --color-gold-400: #d97706;
+
+  --color-surface-950: #f1f5f9;
+  --color-surface-900: #f8fafc;
+  --color-surface-800: #ffffff;
+  --color-surface-700: #e2e8f0;
+  --color-surface-600: #cbd5e1;
+  --color-surface-500: #64748b;
+  --color-surface-400: #475569;
+  --color-surface-300: #334155;
+  --color-surface-200: #1e293b;
+  --color-surface-100: #0f172a;
+  --color-surface-50: #020617;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+.light {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-surface-950);
+  background-image:
+    radial-gradient(ellipse 900px 560px at 12% -8%, rgba(16, 185, 129, 0.14), transparent 60%),
+    radial-gradient(ellipse 700px 460px at 92% 4%, rgba(251, 191, 36, 0.1), transparent 60%),
+    radial-gradient(ellipse 800px 600px at 50% 110%, rgba(16, 185, 129, 0.06), transparent 60%);
+  background-attachment: fixed;
+  color: var(--color-surface-100);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.light body {
+  background-image:
+    radial-gradient(ellipse 900px 560px at 12% -8%, rgba(16, 185, 129, 0.06), transparent 60%),
+    radial-gradient(ellipse 700px 460px at 92% 4%, rgba(217, 119, 6, 0.05), transparent 60%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background-color: var(--color-brand-500);
+  color: white;
+}
+
+/* Glows reales en vez de bordes planos — usados en momentos de énfasis (líder, hover de marca) */
+.glow-leader {
+  box-shadow:
+    0 0 0 1px rgba(251, 191, 36, 0.25),
+    0 0 36px -4px rgba(251, 191, 36, 0.25),
+    0 12px 28px -8px rgba(0, 0, 0, 0.5);
+}
+
+.light .glow-leader {
+  box-shadow:
+    0 0 0 1px rgba(217, 119, 6, 0.2),
+    0 0 28px -6px rgba(217, 119, 6, 0.2),
+    0 12px 28px -8px rgba(15, 23, 42, 0.12);
+}
+
+.glow-brand-hover {
+  transition: box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.glow-brand-hover:hover {
+  box-shadow: 0 0 28px -6px rgba(16, 185, 129, 0.35);
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+@keyframes dialog-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dialog-content-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
